@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MATH1131 — Final Exam Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+<style>
+  :root {
+    --bg: #0e0c0a;
+    --surface: #161412;
+    --card: #1d1a17;
+    --border: #2e2820;
+    --gold: #c9a84c;
+    --gold-dim: #8a6f30;
+    --cream: #e8dfc8;
+    --muted: #7a6f60;
+    --text: #d4c9b4;
+    --red: #c0533a;
+    --blue: #4a7fa5;
+    --green: #5a8f6a;
+    --purple: #7a5fa0;
+    --accent-calc: #4a7fa5;
+    --accent-alg: #c9a84c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.75;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(180deg, #1a1510 0%, var(--bg) 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 3rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--gold-dim);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    color: var(--cream);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+  h1 span { color: var(--gold); }
+  .subtitle {
+    font-size: 1rem;
+    color: var(--muted);
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  /* TABS */
+  .tab-nav {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    padding: 1.5rem 2rem 0;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .tab-btn {
+    background: none;
+    border: none;
+    padding: 0.75rem 2.5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .tab-btn:hover { color: var(--cream); }
+  .tab-btn.active-calc {
+    color: var(--blue);
+    border-bottom-color: var(--blue);
+  }
+  .tab-btn.active-alg {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+  .tab-count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    margin-left: 0.4rem;
+    opacity: 0.6;
+  }
+
+  /* CONTENT */
+  .tab-content { display: none; padding: 2rem; max-width: 1000px; margin: 0 auto; }
+  .tab-content.active { display: block; }
+
+  /* SEARCH */
+  .search-wrap {
+    margin-bottom: 2rem;
+  }
+  .search-input {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.95rem;
+    padding: 0.75rem 1rem;
+    border-radius: 4px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-input:focus { border-color: var(--gold); }
+  .search-input::placeholder { color: var(--muted); }
+
+  /* TOPIC CARDS */
+  .topic-group {
+    margin-bottom: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .topic-group:hover { border-color: var(--gold-dim); }
+
+  .topic-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--card);
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s;
+  }
+  .topic-header:hover { background: #221f1a; }
+
+  .topic-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--gold-dim);
+    min-width: 2.5rem;
+  }
+  .topic-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--cream);
+    flex: 1;
+  }
+  .topic-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 3px;
+    letter-spacing: 0.05em;
+  }
+  .tag-calc { background: rgba(74,127,165,0.15); color: var(--blue); }
+  .tag-alg { background: rgba(201,168,76,0.15); color: var(--gold); }
+  .topic-arrow {
+    color: var(--muted);
+    font-size: 0.8rem;
+    transition: transform 0.25s;
+  }
+  .topic-group.open .topic-arrow { transform: rotate(90deg); }
+
+  .topic-body {
+    display: none;
+    padding: 1.5rem 1.75rem;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+  .topic-group.open .topic-body { display: block; }
+
+  /* CONTENT ELEMENTS */
+  .concept { margin-bottom: 1.5rem; }
+  .concept-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.4rem;
+  }
+  .concept h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+  .concept p { color: var(--text); font-size: 0.95rem; margin-bottom: 0.4rem; }
+
+  .formula-box {
+    background: var(--card);
+    border-left: 3px solid var(--gold);
+    padding: 0.75rem 1rem;
+    margin: 0.75rem 0;
+    border-radius: 0 4px 4px 0;
+    font-size: 0.95rem;
+  }
+
+  .rule-box {
+    background: rgba(74,127,165,0.06);
+    border-left: 3px solid var(--blue);
+    padding: 0.75rem 1rem;
+    margin: 0.75rem 0;
+    border-radius: 0 4px 4px 0;
+    font-size: 0.95rem;
+  }
+
+  .warn-box {
+    background: rgba(192,83,58,0.08);
+    border-left: 3px solid var(--red);
+    padding: 0.75rem 1rem;
+    margin: 0.75rem 0;
+    border-radius: 0 4px 4px 0;
+    font-size: 0.9rem;
+    color: #d4876f;
+  }
+
+  .tip-box {
+    background: rgba(90,143,106,0.08);
+    border-left: 3px solid var(--green);
+    padding: 0.75rem 1rem;
+    margin: 0.75rem 0;
+    border-radius: 0 4px 4px 0;
+    font-size: 0.9rem;
+    color: #8fc49e;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 0.75rem 0;
+  }
+  @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .mini-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 0.75rem;
+    border-radius: 4px;
+    font-size: 0.88rem;
+  }
+  .mini-card strong {
+    display: block;
+    color: var(--cream);
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 0.3rem;
+    font-size: 0.9rem;
+  }
+  .mini-card p { color: var(--muted); margin: 0; font-size: 0.85rem; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.75rem 0;
+    font-size: 0.88rem;
+  }
+  th {
+    background: var(--card);
+    color: var(--gold);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid rgba(46,40,32,0.5);
+    color: var(--text);
+  }
+  tr:last-child td { border-bottom: none; }
+
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85em;
+    background: rgba(201,168,76,0.08);
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+    color: var(--gold);
+  }
+
+  ul, ol {
+    padding-left: 1.4rem;
+    margin: 0.5rem 0;
+    font-size: 0.95rem;
+  }
+  li { margin-bottom: 0.25rem; }
+
+  hr { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2.5rem 0 1.5rem;
+  }
+  .section-divider span {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--cream);
+    white-space: nowrap;
+  }
+  .section-divider::before, .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* PROGRESS BAR (decorative) */
+  .progress-strip {
+    display: flex;
+    gap: 0.25rem;
+    margin-bottom: 2rem;
+  }
+  .progress-pip {
+    height: 3px;
+    flex: 1;
+    background: var(--border);
+    border-radius: 2px;
+    transition: background 0.3s;
+  }
+  .progress-pip.lit { background: var(--gold); }
+  .progress-pip.lit-blue { background: var(--blue); }
+
+  /* CHEATSHEET TAB */
+  .cheat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .cheat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1rem;
+  }
+  .cheat-card h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .cheat-card p, .cheat-card li {
+    font-size: 0.85rem;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+  }
+
+  /* Hidden for search */
+  .topic-group.hidden { display: none; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-style: italic;
+    border-top: 1px solid var(--border);
+    margin-top: 4rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-tag">UNSW · MATH1131 · Term 1 2026</div>
+  <h1>The <span>Mathematics</span> Study Guide</h1>
+  <p class="subtitle">Algebra & Calculus — Simplified for Your Final Exam</p>
+</header>
+
+<nav class="tab-nav">
+  <button class="tab-btn active-calc" onclick="switchTab('calc')">
+    Calculus <span class="tab-count">20 topics</span>
+  </button>
+  <button class="tab-btn" onclick="switchTab('alg')">
+    Algebra <span class="tab-count">18 topics</span>
+  </button>
+  <button class="tab-btn" onclick="switchTab('cheat')">
+    Cheatsheet
+  </button>
+</nav>
+
+<!-- ===================== CALCULUS TAB ===================== -->
+<div id="tab-calc" class="tab-content active">
+  <div class="search-wrap">
+    <input class="search-input" type="text" placeholder="Search calculus topics..." oninput="searchTopics(this, 'calc')">
+  </div>
+
+  <div class="progress-strip" id="prog-calc">
+    <div class="progress-pip lit-blue"></div><div class="progress-pip lit-blue"></div><div class="progress-pip lit-blue"></div>
+    <div class="progress-pip lit-blue"></div><div class="progress-pip lit-blue"></div><div class="progress-pip"></div>
+    <div class="progress-pip"></div><div class="progress-pip"></div><div class="progress-pip"></div><div class="progress-pip"></div>
+    <div class="progress-pip"></div><div class="progress-pip"></div><div class="progress-pip"></div><div class="progress-pip"></div>
+    <div class="progress-pip"></div><div class="progress-pip"></div><div class="progress-pip"></div><div class="progress-pip"></div>
+    <div class="progress-pip"></div><div class="progress-pip"></div>
+  </div>
+
+  <!-- TOPIC 1 -->
+  <div class="topic-group" onclick="toggleTopic(this)">
+    <div class="topic-header">
+      <span class="topic-num">01</span>
+      <span class="topic-title">Sets & Inequalities</span>
+      <span class="topic-tag tag-calc">CALC</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <div class="concept-label">Number Sets</div>
+        <div class="grid-2">
+          <div class="mini-card"><strong>ℕ — Natural numbers</strong><p>{0, 1, 2, 3, …}</p></div>
+          <div class="mini-card"><strong>ℤ — Integers</strong><p>{…, −2, −1, 0, 1, 2, …}</p></div>
+          <div class="mini-card"><strong>ℚ — Rationals</strong><p>p/q where p,q ∈ ℤ, q ≠ 0</p></div>
+          <div class="mini-card"><strong>ℝ — Reals</strong><p>All rationals + irrationals (e.g. √2, π)</p></div>
+        </div>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Interval Notation</div>
+        <table>
+          <tr><th>Notation</th><th>Meaning</th><th>Endpoints</th></tr>
+          <tr><td>[a, b]</td><td>a ≤ x ≤ b</td><td>Both included</td></tr>
+          <tr><td>(a, b)</td><td>a &lt; x &lt; b</td><td>Both excluded</td></tr>
+          <tr><td>[a, b)</td><td>a ≤ x &lt; b</td><td>Left in, right out</td></tr>
+          <tr><td>[a, ∞)</td><td>x ≥ a</td><td>∞ always uses ( )</td></tr>
+        </table>
+        <div class="warn-box">⚠ Never use a square bracket with ∞ — infinity is NOT a real number.</div>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Set Operations</div>
+        <p><strong>A ∩ B</strong> — Intersection: elements in <em>both</em> A and B</p>
+        <p><strong>A ∪ B</strong> — Union: elements in A <em>or</em> B (or both)</p>
+        <p><strong>∅</strong> — Empty set (no elements)</p>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Inequality Rules</div>
+        <ul>
+          <li>Adding/subtracting the same number: inequality direction preserved</li>
+          <li>Multiplying by a <strong>positive</strong> number: direction preserved</li>
+          <li>Multiplying by a <strong>negative</strong> number: direction <strong>reverses!</strong></li>
+          <li>Taking reciprocals of both sides of a &gt; 0: direction reverses</li>
+        </ul>
+        <div class="tip-box">💡 When solving |x − a| &lt; b, rewrite as −b &lt; x − a &lt; b (a "double inequality")</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC 2 -->
+  <div class="topic-group" onclick="toggleTopic(this)">
+    <div class="topic-header">
+      <span class="topic-num">02</span>
+      <span class="topic-title">Functions</span>
+      <span class="topic-tag tag-calc">CALC</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <div class="concept-label">Core Definition</div>
+        <p>A <strong>function</strong> f: A → B assigns to each element x ∈ A exactly <strong>one</strong> output f(x) ∈ B.</p>
+        <ul>
+          <li><strong>Domain</strong>: the set A — all valid inputs</li>
+          <li><strong>Codomain</strong>: the set B — where outputs live</li>
+          <li><strong>Range/Image</strong>: the actual outputs {f(x) : x ∈ A} ⊆ B</li>
+        </ul>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Types of Functions</div>
+        <div class="grid-2">
+          <div class="mini-card"><strong>Injective (one-to-one)</strong><p>f(x₁) = f(x₂) ⟹ x₁ = x₂. No two inputs share an output.</p></div>
+          <div class="mini-card"><strong>Surjective (onto)</strong><p>Every element of B is hit by at least one x.</p></div>
+          <div class="mini-card"><strong>Bijective</strong><p>Both injective AND surjective. Has an inverse.</p></div>
+          <div class="mini-card"><strong>Even function</strong><p>f(−x) = f(x). Symmetric about y-axis.</p></div>
+        </div>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Composition</div>
+        <div class="formula-box">(f ∘ g)(x) = f(g(x)) — apply g first, then f</div>
+        <div class="warn-box">⚠ f ∘ g ≠ g ∘ f in general! Order matters.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC 3 -->
+  <div class="topic-group" onclick="toggleTopic(this)">
+    <div class="topic-header">
+      <span class="topic-num">03</span>
+      <span class="topic-title">Limits — Intuitive & Formal</span>
+      <span class="topic-tag tag-calc">CALC</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <div class="concept-label">What a Limit Is</div>
+        <p>lim<sub>x→a</sub> f(x) = L means f(x) gets <em>arbitrarily close</em> to L as x approaches a (but never needs to equal L at x = a).</p>
+        <div class="rule-box">
+          <strong>One-sided limits:</strong><br>
+          lim<sub>x→a⁻</sub> f(x) — approach from the LEFT<br>
+          lim<sub>x→a⁺</sub> f(x) — approach from the RIGHT<br>
+          The two-sided limit exists ⟺ both one-sided limits exist AND are equal.
+        </div>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Indeterminate Forms</div>
+        <p>These are forms where you can't directly compute the limit:</p>
+        <div class="formula-box">0/0 &nbsp;&nbsp; ∞/∞ &nbsp;&nbsp; ∞ − ∞ &nbsp;&nbsp; 0·∞ &nbsp;&nbsp; 0⁰ &nbsp;&nbsp; 1^∞ &nbsp;&nbsp; ∞⁰</div>
+        <p>These require techniques like L'Hôpital's rule, factoring, or substitution.</p>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Pinching (Squeeze) Theorem</div>
+        <p>If g(x) ≤ f(x) ≤ h(x) near a, and lim g(x) = lim h(x) = L, then lim f(x) = L.</p>
+        <div class="tip-box">💡 Classic use: lim<sub>x→0</sub> x·sin(1/x) = 0 because |x·sin(1/x)| ≤ |x| → 0</div>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Formal ε-δ Definition</div>
+        <div class="formula-box">lim<sub>x→a</sub> f(x) = L means: for every ε &gt; 0, there exists δ &gt; 0 such that 0 &lt; |x − a| &lt; δ ⟹ |f(x) − L| &lt; ε</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC 4 -->
+  <div class="topic-group" onclick="toggleTopic(this)">
+    <div class="topic-header">
+      <span class="topic-num">04</span>
+      <span class="topic-title">Continuous Functions & Max-Min Theorem</span>
+      <span class="topic-tag tag-calc">CALC</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <div class="concept-label">Continuity</div>
+        <p>f is continuous at a if:</p>
+        <ol>
+          <li>f(a) is defined</li>
+          <li>lim<sub>x→a</sub> f(x) exists</li>
+          <li>lim<sub>x→a</sub> f(x) = f(a)</li>
+        </ol>
+        <div class="tip-box">💡 Think: no holes, no jumps, no vertical asymptotes at x = a</div>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Important Theorems</div>
+        <div class="rule-box">
+          <strong>Intermediate Value Theorem (IVT):</strong> If f is continuous on [a,b] and k is between f(a) and f(b), then ∃c ∈ (a,b) with f(c) = k.<br><br>
+          <em>Use for: proving roots exist, solving "show ∃ a solution"</em>
+        </div>
+        <div class="rule-box">
+          <strong>Maximum-Minimum Theorem (Extreme Value Theorem):</strong> If f is continuous on a <em>closed bounded</em> interval [a,b], then f attains its maximum and minimum values on [a,b].
+        </div>
+        <div class="warn-box">⚠ Both conditions required: must be continuous AND closed bounded interval</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC 5 -->
+  <div class="topic-group" onclick="toggleTopic(this)">
+    <div class="topic-header">
+      <span class="topic-num">05</span>
+      <span class="topic-title">Derivatives</span>
+      <span class="topic-tag tag-calc">CALC</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <div class="concept-label">Definition</div>
+        <div class="formula-box">f′(a) = lim<sub>h→0</sub> [f(a+h) − f(a)] / h</div>
+        <p>This is the slope of the tangent line to f at x = a, and the instantaneous rate of change.</p>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Key Derivative Rules</div>
+        <table>
+          <tr><th>Rule</th><th>Formula</th></tr>
+          <tr><td>Power</td><td>(xⁿ)′ = nxⁿ⁻¹</td></tr>
+          <tr><td>Sum</td><td>(f + g)′ = f′ + g′</td></tr>
+          <tr><td>Product</td><td>(fg)′ = f′g + fg′</td></tr>
+          <tr><td>Quotient</td><td>(f/g)′ = (f′g − fg′) / g²</td></tr>
+          <tr><td>Chain Rule</td><td>(f(g(x)))′ = f′(g(x)) · g′(x)</td></tr>
+        </table>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Common Derivatives</div>
+        <div class="grid-2">
+          <div class="mini-card"><strong>Trig</strong><p>(sin x)′ = cos x<br>(cos x)′ = −sin x<br>(tan x)′ = sec²x</p></div>
+          <div class="mini-card"><strong>Exp/Log</strong><p>(eˣ)′ = eˣ<br>(ln x)′ = 1/x<br>(aˣ)′ = aˣ ln a</p></div>
+        </div>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Implicit Differentiation</div>
+        <p>When y is defined implicitly: differentiate both sides with respect to x, treating y as a function of x, so dy/dx appears via chain rule.</p>
+        <div class="formula-box">d/dx[y²] = 2y · (dy/dx)</div>
+        <div class="tip-box">💡 Then solve for dy/dx algebraically</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC 6 -->
+  <div class="topic-group" onclick="toggleTopic(this)">
+    <div class="topic-header">
+      <span class="topic-num">06</span>
+      <span class="topic-title">Applications of Differentiation</span>
+      <span class="topic-tag tag-calc">CALC</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <div class="concept-label">Increasing / Decreasing</div>
+        <ul>
+          <li>f′(x) &gt; 0 on interval ⟹ f is increasing there</li>
+          <li>f′(x) &lt; 0 on interval ⟹ f is decreasing there</li>
+          <li>f′(x) = 0 at a critical point (could be max, min, or neither)</li>
+        </ul>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Concavity</div>
+        <ul>
+          <li>f″(x) &gt; 0 ⟹ concave up (cup shape ∪)</li>
+          <li>f″(x) &lt; 0 ⟹ concave down (cap shape ∩)</li>
+          <li>Inflection point: where concavity changes (f″ changes sign)</li>
+        </ul>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Second Derivative Test</div>
+        <div class="rule-box">
+          At a critical point where f′(c) = 0:<br>
+          • f″(c) &gt; 0 ⟹ local minimum<br>
+          • f″(c) &lt; 0 ⟹ local maximum<br>
+          • f″(c) = 0 ⟹ inconclusive (use first derivative test)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC 7 -->
+  <div class="topic-group" onclick="toggleTopic(this)">
+    <div class="topic-header">
+      <span class="topic-num">07</span>
+      <span class="topic-title">Mean Value Theorem</span>
+      <span class="topic-tag tag-calc">CALC</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <div class="concept-label">Statement</div>
+        <div class="rule-box">
+          If f is continuous on [a,b] and differentiable on (a,b), then there exists c ∈ (a,b) such that:<br><br>
+          <strong>f′(c) = [f(b) − f(a)] / (b − a)</strong><br><br>
+          In plain English: at some point the instantaneous rate of change equals the average rate of change.
+        </div>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Rolle's Theorem (special case)</div>
+        <p>If additionally f(a) = f(b), then ∃c ∈ (a,b) with f′(c) = 0.</p>
+        <div class="tip-box">💡 MVT is used to PROVE L'Hôpital's Rule and many other results.</div>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Key Consequences</div>
+        <ul>
+          <li>If f′(x) = 0 for all x, then f is constant</li>
+          <li>If f′(x) = g′(x) for all x, then f − g is constant</li>
+          <li>If f′(x) &gt; 0 on (a,b), then f is strictly increasing on [a,b]</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC 8 -->
+  <div class="topic-group" onclick="toggleTopic(this)">
+    <div class="topic-header">
+      <span class="topic-num">08</span>
+      <span class="topic-title">L'Hôpital's Rule</span>
+      <span class="topic-tag tag-calc">CALC</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <div class="concept-label">The Rule</div>
+        <div class="rule-box">
+          If lim f(x)/g(x) is of the form <strong>0/0 or ∞/∞</strong>, and lim f′(x)/g′(x) exists, then:<br><br>
+          lim f(x)/g(x) = lim f′(x)/g′(x)
+        </div>
+        <div class="warn-box">⚠ Only use when you actually have 0/0 or ∞/∞. Check first! It doesn't apply to 1/0 or other forms.</div>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Other Indeterminate Forms — Convert First</div>
+        <div class="grid-2">
+          <div class="mini-card"><strong>0 · ∞</strong><p>Rewrite as 0/(1/∞) or ∞/(1/0) to get 0/0 or ∞/∞</p></div>
+          <div class="mini-card"><strong>1^∞, 0⁰, ∞⁰</strong><p>Take ln: if L = lim f^g, then ln L = lim g·ln(f). Solve for ln L, then L = e^(ln L)</p></div>
+        </div>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Classic Results</div>
+        <table>
+          <tr><th>Limit</th><th>Value</th></tr>
+          <tr><td>lim<sub>x→0</sub> (sin x)/x</td><td>1</td></tr>
+          <tr><td>lim<sub>x→0</sub> (1−cos x)/x</td><td>0</td></tr>
+          <tr><td>lim<sub>x→∞</sub> xⁿ/eˣ</td><td>0 (exp beats any polynomial)</td></tr>
+          <tr><td>lim<sub>x→∞</sub> (ln x)/xⁿ</td><td>0 (power beats log)</td></tr>
+          <tr><td>lim<sub>x→∞</sub> (1 + 1/x)ˣ</td><td>e</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC 9 -->
+  <div class="topic-group" onclick="toggleTopic(this)">
+    <div class="topic-header">
+      <span class="topic-num">09</span>
+      <span class="topic-title">Inverse Function Theorem</span>
+      <span class="topic-tag tag-calc">CALC</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <div class="concept-label">When Does an Inverse Exist?</div>
+        <p>f has an inverse on an interval if and only if f is <strong>strictly monotone</strong> (always increasing or always decreasing) on that interval.</p>
+        <div class="tip-box">💡 Check: if f′(x) &gt; 0 everywhere, f is increasing and has an inverse</div>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Derivative of the Inverse</div>
+        <div class="formula-box">If h = f⁻¹, then &nbsp; h′(y) = 1 / f′(h(y))</div>
+        <p>In plain English: the derivative of the inverse = 1 divided by the derivative of the original, evaluated at the corresponding input.</p>
+        <div class="rule-box">
+          <strong>Step-by-step:</strong><br>
+          1. Find h(y) — the inverse value<br>
+          2. Evaluate f′ at that point<br>
+          3. Take the reciprocal
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC 10 -->
+  <div class="topic-group" onclick="toggleTopic(this)">
+    <div class="topic-header">
+      <span class="topic-num">10</span>
+      <span class="topic-title">Inverse Trigonometric Functions</span>
+      <span class="topic-tag tag-calc">CALC</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <div class="concept-label">Definitions & Domains</div>
+        <table>
+          <tr><th>Function</th><th>Domain</th><th>Range</th></tr>
+          <tr><td>arcsin(x)</td><td>[−1, 1]</td><td>[−π/2, π/2]</td></tr>
+          <tr><td>arccos(x)</td><td>[−1, 1]</td><td>[0, π]</td></tr>
+          <tr><td>arctan(x)</td><td>ℝ</td><td>(−π/2, π/2)</td></tr>
+        </table>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Derivatives</div>
+        <div class="formula-box">
+          d/dx[arcsin x] = 1/√(1−x²)<br>
+          d/dx[arccos x] = −1/√(1−x²)<br>
+          d/dx[arctan x] = 1/(1+x²)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC 11 -->
+  <div class="topic-group" onclick="toggleTopic(this)">
+    <div class="topic-header">
+      <span class="topic-num">11</span>
+      <span class="topic-title">Parametric Curves</span>
+      <span class="topic-tag tag-calc">CALC</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <div class="concept-label">What Is a Parametric Curve?</div>
+        <p>Instead of y = f(x), describe a curve as (x(t), y(t)) — think of t as time tracing the path.</p>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Slope of Parametric Curve</div>
+        <div class="formula-box">dy/dx = (dy/dt) / (dx/dt)</div>
+        <p><strong>Horizontal tangent</strong>: dy/dt = 0 and dx/dt ≠ 0<br>
+        <strong>Vertical tangent</strong>: dx/dt = 0 and dy/dt ≠ 0<br>
+        <strong>Neither</strong>: both = 0 (need more analysis)</p>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Arc Length</div>
+        <div class="formula-box">L = ∫ₐᵇ √[(dx/dt)² + (dy/dt)²] dt</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC 12 -->
+  <div class="topic-group" onclick="toggleTopic(this)">
+    <div class="topic-header">
+      <span class="topic-num">12</span>
+      <span class="topic-title">Polar Curves</span>
+      <span class="topic-tag tag-calc">CALC</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <div class="concept-label">Polar Coordinates</div>
+        <p>Describe a point by its <strong>distance r</strong> from origin and <strong>angle θ</strong> from positive x-axis.</p>
+        <div class="formula-box">
+          x = r cos θ &nbsp;&nbsp; y = r sin θ<br>
+          r² = x² + y² &nbsp;&nbsp; tan θ = y/x
+        </div>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Finding Max/Min Distance from Origin</div>
+        <p>Distance from origin = r. So find max/min of r = f(θ) directly, then convert to Cartesian.</p>
+        <div class="tip-box">💡 Strategy: substitute u = inner expression, reduce to a simpler optimization</div>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Area in Polar</div>
+        <div class="formula-box">A = ½ ∫ₐᵇ [r(θ)]² dθ</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC 13 -->
+  <div class="topic-group" onclick="toggleTopic(this)">
+    <div class="topic-header">
+      <span class="topic-num">13</span>
+      <span class="topic-title">Riemann Sums & Integration</span>
+      <span class="topic-tag tag-calc">CALC</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <div class="concept-label">The Big Idea</div>
+        <p>The definite integral ∫ₐᵇ f(x) dx is the <strong>signed area</strong> under the curve from a to b.</p>
+        <p>We approximate it with rectangles (Riemann sums), then take the limit as rectangles get infinitely thin.</p>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Riemann Sum</div>
+        <div class="formula-box">∫ₐᵇ f(x) dx = lim<sub>n→∞</sub> Σᵢ f(xᵢ*) · Δx &nbsp; where Δx = (b−a)/n</div>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Properties</div>
+        <ul>
+          <li>∫ₐᵇ [f(x) + g(x)] dx = ∫ₐᵇ f dx + ∫ₐᵇ g dx</li>
+          <li>∫ₐᵇ c·f(x) dx = c ∫ₐᵇ f dx</li>
+          <li>∫ₐᵇ f dx = − ∫ᵦₐ f dx</li>
+          <li>∫ₐᵃ f dx = 0</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC 14 -->
+  <div class="topic-group" onclick="toggleTopic(this)">
+    <div class="topic-header">
+      <span class="topic-num">14</span>
+      <span class="topic-title">Fundamental Theorem of Calculus</span>
+      <span class="topic-tag tag-calc">CALC</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <div class="concept-label">The Big Insight</div>
+        <p>Differentiation and integration are <em>inverse operations</em> — the single most important idea in calculus.</p>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Part 1 (Differentiation of Area Function)</div>
+        <div class="rule-box">
+          Define F(x) = ∫ₐˣ f(t) dt. If f is continuous, then:<br><br>
+          <strong>F′(x) = f(x)</strong><br><br>
+          The rate of change of the area under f at x equals the height of f at x.
+        </div>
+        <div class="tip-box">💡 Chain rule extension: d/dx[∫ₐ^(g(x)) f(t)dt] = f(g(x)) · g′(x)</div>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Part 2 (Evaluation Theorem)</div>
+        <div class="rule-box">
+          If F is an antiderivative of f (i.e. F′ = f), then:<br><br>
+          <strong>∫ₐᵇ f(x) dx = F(b) − F(a)</strong>
+        </div>
+        <p>This lets us compute definite integrals by finding antiderivatives instead of summing infinitely many rectangles.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC 15 -->
+  <div class="topic-group" onclick="toggleTopic(this)">
+    <div class="topic-header">
+      <span class="topic-num">15</span>
+      <span class="topic-title">Integration Techniques</span>
+      <span class="topic-tag tag-calc">CALC</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <div class="concept-label">Substitution (u-sub)</div>
+        <p>The chain rule in reverse. Let u = g(x), then du = g′(x)dx:</p>
+        <div class="formula-box">∫ f(g(x)) · g′(x) dx = ∫ f(u) du</div>
+        <div class="tip-box">💡 Look for: something and its derivative both present in the integrand</div>
+        <div class="rule-box">
+          <strong>Steps:</strong> 1) Choose u = inner function &nbsp; 2) Find du = g′(x)dx &nbsp; 3) Substitute everything &nbsp; 4) Integrate &nbsp; 5) Back-substitute
+        </div>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Integration by Parts</div>
+        <p>The product rule in reverse:</p>
+        <div class="formula-box">∫ u dv = uv − ∫ v du</div>
+        <div class="tip-box">💡 LIATE rule for choosing u: Logarithm, Inverse trig, Algebraic, Trig, Exponential — pick the first that appears.</div>
+        <div class="tip-box">💡 Trick: ∫ ln(x) dx — write as ∫ ln(x) · 1 dx, let u = ln(x), dv = dx</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC 16 -->
+  <div class="topic-group" onclick="toggleTopic(this)">
+    <div class="topic-header">
+      <span class="topic-num">16</span>
+      <span class="topic-title">Improper Integrals</span>
+      <span class="topic-tag tag-calc">CALC</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <div class="concept-label">What Makes an Integral "Improper"?</div>
+        <ul>
+          <li>Infinite limits: ∫₁^∞ or ∫₋∞^∞</li>
+          <li>Discontinuity in the integrand on [a,b]</li>
+        </ul>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Evaluating Improper Integrals</div>
+        <div class="formula-box">∫₁^∞ f(x) dx = lim<sub>t→∞</sub> ∫₁ᵗ f(x) dx</div>
+        <p>If the limit exists → <strong>converges</strong>. If limit is ±∞ or doesn't exist → <strong>diverges</strong>.</p>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Important Example: p-integrals</div>
+        <div class="formula-box">
+          ∫₁^∞ 1/xᵖ dx &nbsp; converges if p &gt; 1, diverges if p ≤ 1<br>
+          ∫₀¹ 1/xᵖ dx &nbsp; converges if p &lt; 1, diverges if p ≥ 1
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC 17 -->
+  <div class="topic-group" onclick="toggleTopic(this)">
+    <div class="topic-header">
+      <span class="topic-num">17</span>
+      <span class="topic-title">The ln and exp Functions</span>
+      <span class="topic-tag tag-calc">CALC</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <div class="concept-label">Formal Definition of ln</div>
+        <div class="formula-box">ln x := ∫₁ˣ (1/t) dt &nbsp; (for x &gt; 0)</div>
+        <p>This gives ln geometric meaning as an area, and all properties of ln follow from this!</p>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Properties of ln</div>
+        <ul>
+          <li>(d/dx) ln x = 1/x</li>
+          <li>ln(xy) = ln x + ln y</li>
+          <li>ln(x/y) = ln x − ln y</li>
+          <li>ln(xʳ) = r ln x</li>
+          <li>ln 1 = 0 &nbsp;&nbsp; ln e = 1</li>
+        </ul>
+      </div>
+      <div class="concept">
+        <div class="concept-label">The exp Function</div>
+        <p>exp = ln⁻¹ (the inverse of ln). Properties:</p>
+        <ul>
+          <li>(d/dx) eˣ = eˣ</li>
+          <li>e^(x+y) = eˣ · eʸ</li>
+          <li>e^(ln x) = x for x &gt; 0</li>
+          <li>ln(eˣ) = x for all x</li>
+        </ul>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Logarithmic Differentiation</div>
+        <p>For products, quotients, or powers: take ln of both sides, differentiate, solve for y′.</p>
+        <div class="tip-box">💡 Great for things like y = xˣ or y = (sin x)^(tan x)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC 18 -->
+  <div class="topic-group" onclick="toggleTopic(this)">
+    <div class="topic-header">
+      <span class="topic-num">18</span>
+      <span class="topic-title">Hyperbolic Functions</span>
+      <span class="topic-tag tag-calc">CALC</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <div class="concept-label">Definitions</div>
+        <div class="formula-box">
+          sinh x = (eˣ − e⁻ˣ) / 2 &nbsp;&nbsp; (odd function, like sin)<br>
+          cosh x = (eˣ + e⁻ˣ) / 2 &nbsp;&nbsp; (even function, like cos)<br>
+          tanh x = sinh x / cosh x
+        </div>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Key Identity</div>
+        <div class="formula-box">cosh²x − sinh²x = 1</div>
+        <div class="tip-box">💡 Compare: cos²x + sin²x = 1 (note the sign difference!)</div>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Derivatives</div>
+        <table>
+          <tr><th>Function</th><th>Derivative</th></tr>
+          <tr><td>sinh x</td><td>cosh x</td></tr>
+          <tr><td>cosh x</td><td>sinh x</td></tr>
+          <tr><td>tanh x</td><td>sech²x</td></tr>
+        </table>
+        <div class="tip-box">💡 Similar to trig but: d/dx[cosh x] = +sinh x (no minus sign!)</div>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Inverse Hyperbolics</div>
+        <div class="formula-box">
+          arcsinh x = ln(x + √(x²+1))<br>
+          arccosh x = ln(x + √(x²−1)) &nbsp; [x ≥ 1]<br>
+          arctanh x = ½ ln((1+x)/(1−x)) &nbsp; [|x| &lt; 1]
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end calc tab -->
+
+<!-- ===================== ALGEBRA TAB ===================== -->
+<div id="tab-alg" class="tab-content">
+  <div class="search-wrap">
+    <input class="search-input" type="text" placeholder="Search algebra topics..." oninput="searchTopics(this, 'alg')">
+  </div>
+
+  <div class="section-divider"><span>Chapter 1–2 · Vectors</span></div>
+
+  <div class="topic-group" onclick="toggleTopic(this)">
+    <div class="topic-header">
+      <span class="topic-num">A1</span>
+      <span class="topic-title">Geometric Vectors</span>
+      <span class="topic-tag tag-alg">ALG</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <div class="concept-label">What Is a Vector?</div>
+        <p>A vector is something with a <strong>magnitude</strong> (length) and a <strong>direction</strong>. Two vectors are equal if and only if they have the same magnitude and same direction — position doesn't matter.</p>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Operations</div>
+        <div class="grid-2">
+          <div class="mini-card"><strong>Addition</strong><p>Head-to-tail: place tip of u at tail of v. The result goes from tail of u to tip of v.</p></div>
+          <div class="mini-card"><strong>Scalar multiplication</strong><p>c·v: scales length by |c|. If c &lt; 0, direction reverses.</p></div>
+        </div>
+      </div>
+      <div class="concept">
+        <div class="concept-label">In Component Form (ℝⁿ)</div>
+        <div class="formula-box">
+          v = (v₁, v₂, …, vₙ)<br>
+          |v| = √(v₁² + v₂² + … + vₙ²) &nbsp; (magnitude/norm)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-group" onclick="toggleTopic(this)">
+    <div class="topic-header">
+      <span class="topic-num">A2</span>
+      <span class="topic-title">Dot Product & Cross Product</span>
+      <span class="topic-tag tag-alg">ALG</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <div class="concept-label">Dot Product</div>
+        <div class="formula-box">
+          a · b = a₁b₁ + a₂b₂ + a₃b₃ = |a||b|cos θ
+        </div>
+        <ul>
+          <li>Result is a <strong>scalar</strong> (a number)</li>
+          <li>a ⊥ b ⟺ a · b = 0</li>
+          <li>a · a = |a|²</li>
+        </ul>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Cross Product (3D only)</div>
+        <div class="formula-box">
+          a × b = (a₂b₃ − a₃b₂, a₃b₁ − a₁b₃, a₁b₂ − a₂b₁)<br>
+          |a × b| = |a||b|sin θ
+        </div>
+        <ul>
+          <li>Result is a <strong>vector</strong> perpendicular to both a and b</li>
+          <li>a × b = −(b × a) (anti-commutative!)</li>
+          <li>a × b = 0 ⟺ a and b are parallel</li>
+        </ul>
+        <div class="tip-box">💡 Use the determinant: a × b = det of 3×3 matrix with rows i,j,k and then a, b</div>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Projections</div>
+        <div class="formula-box">
+          proj<sub>b</sub>a = (a·b / |b|²) b &nbsp; (projection of a onto b)
+        </div>
+        <p>The shortest distance from a point P to a line: use projection to find the foot, then compute the distance.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-group" onclick="toggleTopic(this)">
+    <div class="topic-header">
+      <span class="topic-num">A3</span>
+      <span class="topic-title">Lines & Planes in ℝ³</span>
+      <span class="topic-tag tag-alg">ALG</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <div class="concept-label">Line</div>
+        <div class="formula-box">x = p + λd &nbsp; (parametric vector form)</div>
+        <p>where p is a point on the line and d is the direction vector.</p>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Plane</div>
+        <div class="formula-box">
+          Parametric: x = p + λu + μv (two direction vectors u, v)<br>
+          Cartesian: n · (x − p) = 0 → ax + by + cz = d
+        </div>
+        <p>where n is the <strong>normal vector</strong> (perpendicular to the plane).</p>
+        <div class="tip-box">💡 Normal to a plane = cross product of any two vectors lying in the plane</div>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Distance from Point to Plane</div>
+        <div class="formula-box">dist = |n · (x₀ − p)| / |n|</div>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Key Relationships</div>
+        <ul>
+          <li>Line ⊥ plane: direction of line is parallel to normal of plane</li>
+          <li>Line ∥ plane: direction of line ⊥ normal of plane</li>
+          <li>Two planes: parallel if normals parallel; perpendicular if normals perpendicular</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"><span>Chapter 3 · Complex Numbers</span></div>
+
+  <div class="topic-group" onclick="toggleTopic(this)">
+    <div class="topic-header">
+      <span class="topic-num">A4</span>
+      <span class="topic-title">Complex Numbers — Cartesian Form</span>
+      <span class="topic-tag tag-alg">ALG</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <div class="concept-label">The Basics</div>
+        <p>i² = −1. Every complex number: z = a + bi where a, b ∈ ℝ.</p>
+        <ul>
+          <li>Re(z) = a (real part)</li>
+          <li>Im(z) = b (imaginary part — a real number!)</li>
+        </ul>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Conjugate</div>
+        <div class="formula-box">z̄ = a − bi</div>
+        <ul>
+          <li>z · z̄ = a² + b² = |z|² (always real and positive)</li>
+          <li>z + z̄ = 2a (always real)</li>
+          <li>Division: multiply top and bottom by conjugate of denominator</li>
+        </ul>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Arithmetic</div>
+        <div class="formula-box">
+          (a+bi) + (c+di) = (a+c) + (b+d)i<br>
+          (a+bi)(c+di) = (ac−bd) + (ad+bc)i
+        </div>
+        <div class="tip-box">💡 Treat i like a variable but replace i² with −1</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-group" onclick="toggleTopic(this)">
+    <div class="topic-header">
+      <span class="topic-num">A5</span>
+      <span class="topic-title">Polar Form & De Moivre's Theorem</span>
+      <span class="topic-tag tag-alg">ALG</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <div class="concept-label">Polar Form</div>
+        <div class="formula-box">z = r(cos θ + i sin θ) = re^(iθ)</div>
+        <ul>
+          <li>r = |z| = √(a² + b²) — modulus</li>
+          <li>θ = Arg(z) — principal argument ∈ (−π, π]</li>
+        </ul>
+        <div class="tip-box">💡 Converting: a = r cos θ, b = r sin θ. Find r first, then θ from the quadrant.</div>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Multiplication in Polar</div>
+        <div class="formula-box">z₁z₂ = r₁r₂ · e^(i(θ₁+θ₂))</div>
+        <p>Multiplying: multiply moduli, add arguments.</p>
+      </div>
+      <div class="concept">
+        <div class="concept-label">De Moivre's Theorem</div>
+        <div class="formula-box">zⁿ = rⁿ(cos(nθ) + i sin(nθ)) = rⁿe^(inθ)</div>
+        <div class="tip-box">💡 Use this to find trig identities: e.g. (cos θ + i sin θ)³ = cos 3θ + i sin 3θ, then expand the left side.</div>
+      </div>
+      <div class="concept">
+        <div class="concept-label">nth Roots of a Complex Number</div>
+        <p>The nth roots of z = re^(iθ) are:</p>
+        <div class="formula-box">wₖ = r^(1/n) · e^(i(θ + 2πk)/n) &nbsp; for k = 0, 1, …, n−1</div>
+        <p>There are exactly n roots, equally spaced on a circle of radius r^(1/n).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"><span>Chapter 4 · Polynomials</span></div>
+
+  <div class="topic-group" onclick="toggleTopic(this)">
+    <div class="topic-header">
+      <span class="topic-num">A6</span>
+      <span class="topic-title">Polynomials & Factorisation</span>
+      <span class="topic-tag tag-alg">ALG</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <div class="concept-label">Key Theorems</div>
+        <div class="rule-box">
+          <strong>Remainder Theorem:</strong> When p(z) is divided by (z − a), the remainder is p(a).<br><br>
+          <strong>Factor Theorem:</strong> (z − a) is a factor of p(z) ⟺ p(a) = 0 (a is a root).
+        </div>
+        <div class="rule-box">
+          <strong>Fundamental Theorem of Algebra:</strong> Every non-constant complex polynomial has at least one complex root, and can be factored completely into n linear factors over ℂ.
+        </div>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Real Polynomial Factorisation</div>
+        <p>Every real polynomial can be factored into <em>real linear</em> and <em>real irreducible quadratic</em> factors.</p>
+        <div class="tip-box">💡 If z = a + bi is a root of a REAL polynomial, then its conjugate z̄ = a − bi is also a root! Roots come in conjugate pairs.</div>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Polynomial Long Division</div>
+        <p>Divide p(z) by (z − a): just like long division with numbers. The result gives a quotient and remainder.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"><span>Chapter 5 · Linear Equations</span></div>
+
+  <div class="topic-group" onclick="toggleTopic(this)">
+    <div class="topic-header">
+      <span class="topic-num">A7</span>
+      <span class="topic-title">Systems of Linear Equations</span>
+      <span class="topic-tag tag-alg">ALG</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <div class="concept-label">3 Forms of the Same System</div>
+        <ul>
+          <li><strong>Equation form:</strong> x + 2y + 3z = 1, …</li>
+          <li><strong>Matrix form:</strong> Ax = b</li>
+          <li><strong>Augmented matrix:</strong> [A | b]</li>
+        </ul>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Gaussian Elimination</div>
+        <p>Use the 3 row operations to get to Row Echelon Form (REF), then back-substitute:</p>
+        <div class="rule-box">
+          <strong>Allowed row operations:</strong><br>
+          R_i ↔ R_j &nbsp;&nbsp; (swap two rows)<br>
+          cR_i → R_i &nbsp;&nbsp; (multiply a row by nonzero c)<br>
+          R_i + cR_j → R_i &nbsp;&nbsp; (add multiple of one row to another)
+        </div>
+        <div class="tip-box">💡 These operations don't change the solution set!</div>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Number of Solutions</div>
+        <div class="grid-2">
+          <div class="mini-card"><strong>Unique solution</strong><p>Every variable is a "pivot" — no free variables</p></div>
+          <div class="mini-card"><strong>Infinitely many</strong><p>At least one free variable (non-pivot column)</p></div>
+          <div class="mini-card"><strong>No solution</strong><p>Row like [0 0 0 | 1] appears — contradiction</p></div>
+          <div class="mini-card"><strong>Test with parameter p</strong><p>Analyze what values of p give each case</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"><span>Chapter 5–6 · Matrices</span></div>
+
+  <div class="topic-group" onclick="toggleTopic(this)">
+    <div class="topic-header">
+      <span class="topic-num">A8</span>
+      <span class="topic-title">Matrix Arithmetic</span>
+      <span class="topic-tag tag-alg">ALG</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <div class="concept-label">Matrix Multiplication</div>
+        <p>For (m×n) · (n×p): the result is m×p. Entry (i,j) = row i of A · column j of B.</p>
+        <div class="warn-box">⚠ AB ≠ BA in general! Matrix multiplication is NOT commutative.</div>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Identity Matrix I</div>
+        <p>The "matrix 1" — diagonal entries = 1, rest = 0. AI = IA = A.</p>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Transpose</div>
+        <div class="formula-box">Aᵀ — flip rows and columns: (Aᵀ)ᵢⱼ = Aⱼᵢ</div>
+        <ul>
+          <li>(AB)ᵀ = BᵀAᵀ (order reverses!)</li>
+          <li>Symmetric matrix: Aᵀ = A</li>
+        </ul>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Inverse</div>
+        <div class="formula-box">A⁻¹ satisfies: A·A⁻¹ = A⁻¹·A = I</div>
+        <p>For 2×2: if A = [[a,b],[c,d]], then A⁻¹ = 1/(ad−bc) · [[d,−b],[−c,a]]</p>
+        <ul>
+          <li>(AB)⁻¹ = B⁻¹A⁻¹ (order reverses!)</li>
+          <li>A has an inverse ⟺ det(A) ≠ 0</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-group" onclick="toggleTopic(this)">
+    <div class="topic-header">
+      <span class="topic-num">A9</span>
+      <span class="topic-title">Determinants</span>
+      <span class="topic-tag tag-alg">ALG</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <div class="concept-label">2×2 Determinant</div>
+        <div class="formula-box">det[[a,b],[c,d]] = ad − bc</div>
+        <p>Geometrically: the area of the parallelogram formed by the row vectors.</p>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Row Operation Effects</div>
+        <table>
+          <tr><th>Operation</th><th>Effect on det</th></tr>
+          <tr><td>Swap two rows</td><td>Multiply by −1</td></tr>
+          <tr><td>Multiply a row by k</td><td>Multiply by k</td></tr>
+          <tr><td>Add multiple of one row to another</td><td>No change</td></tr>
+        </table>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Key Properties</div>
+        <ul>
+          <li>det(AB) = det(A) · det(B)</li>
+          <li>det(A⁻¹) = 1/det(A)</li>
+          <li>det(Aᵀ) = det(A)</li>
+          <li>det = 0 ⟺ rows are linearly dependent ⟺ A is not invertible</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-group" onclick="toggleTopic(this)">
+    <div class="topic-header">
+      <span class="topic-num">A10</span>
+      <span class="topic-title">Linear Combinations & Span</span>
+      <span class="topic-tag tag-alg">ALG</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <div class="concept-label">Linear Combination</div>
+        <p>v = c₁v₁ + c₂v₂ + … + cₖvₖ (a scaled sum of vectors)</p>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Span</div>
+        <p>span{v₁, …, vₖ} = the set of all possible linear combinations of the vectors. It's the "reach" of those vectors.</p>
+        <div class="tip-box">💡 span of two non-parallel vectors in ℝ³ = a plane. span of three non-coplanar vectors = all of ℝ³.</div>
+      </div>
+      <div class="concept">
+        <div class="concept-label">Linear Independence</div>
+        <p>Vectors are linearly independent if the only solution to c₁v₁ + … + cₖvₖ = 0 is c₁ = c₂ = … = 0.</p>
+        <div class="tip-box">💡 Linearly dependent = at least one vector can be written as a combination of the others</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end alg tab -->
+
+<!-- ===================== CHEATSHEET TAB ===================== -->
+<div id="tab-cheat" class="tab-content">
+  <div class="section-divider"><span>Calculus Quick Reference</span></div>
+
+  <div class="cheat-grid">
+    <div class="cheat-card">
+      <h4>Differentiation Rules</h4>
+      <p>(xⁿ)′ = nxⁿ⁻¹</p>
+      <p>(eˣ)′ = eˣ</p>
+      <p>(ln x)′ = 1/x</p>
+      <p>(sin x)′ = cos x</p>
+      <p>(cos x)′ = −sin x</p>
+      <p>(tan x)′ = sec²x</p>
+      <p>Chain: [f(g(x))]′ = f′(g(x))·g′(x)</p>
+      <p>Product: (fg)′ = f′g + fg′</p>
+      <p>Quotient: (f/g)′ = (f′g−fg′)/g²</p>
+    </div>
+    <div class="cheat-card">
+      <h4>Inverse Trig Derivatives</h4>
+      <p>(arcsin x)′ = 1/√(1−x²)</p>
+      <p>(arccos x)′ = −1/√(1−x²)</p>
+      <p>(arctan x)′ = 1/(1+x²)</p>
+      <p></p>
+      <h4 style="margin-top:0.75rem;">Hyperbolic Derivatives</h4>
+      <p>(sinh x)′ = cosh x</p>
+      <p>(cosh x)′ = sinh x</p>
+      <p>(tanh x)′ = sech²x</p>
+    </div>
+    <div class="cheat-card">
+      <h4>Integration Formulas</h4>
+      <p>∫xⁿ dx = xⁿ⁺¹/(n+1) + C</p>
+      <p>∫(1/x) dx = ln|x| + C</p>
+      <p>∫eˣ dx = eˣ + C</p>
+      <p>∫sin x dx = −cos x + C</p>
+      <p>∫cos x dx = sin x + C</p>
+      <p>∫sec²x dx = tan x + C</p>
+      <p>∫1/√(1−x²) dx = arcsin x + C</p>
+      <p>∫1/(1+x²) dx = arctan x + C</p>
+    </div>
+    <div class="cheat-card">
+      <h4>L'Hôpital's Rule</h4>
+      <p>If lim f/g is 0/0 or ∞/∞:</p>
+      <p>lim f/g = lim f′/g′</p>
+      <p></p>
+      <p>For 1^∞, 0⁰, ∞⁰:</p>
+      <p>Set L = lim f^g</p>
+      <p>Then ln L = lim g·ln(f)</p>
+      <p>Answer: L = e^(ln L)</p>
+    </div>
+    <div class="cheat-card">
+      <h4>FTC</h4>
+      <p>Part 1: d/dx[∫ₐˣ f(t)dt] = f(x)</p>
+      <p>Part 2: ∫ₐᵇ f(x)dx = F(b)−F(a)</p>
+      <p></p>
+      <h4 style="margin-top:0.75rem;">Parametric</h4>
+      <p>dy/dx = (dy/dt)/(dx/dt)</p>
+      <p>Arc length = ∫√(ẋ²+ẏ²)dt</p>
+    </div>
+    <div class="cheat-card">
+      <h4>Key Limits</h4>
+      <p>lim<sub>x→0</sub>(sin x)/x = 1</p>
+      <p>lim<sub>x→∞</sub> xⁿ/eˣ = 0</p>
+      <p>lim<sub>x→∞</sub>(1+1/x)ˣ = e</p>
+      <p>lim<sub>x→0⁺</sub> x ln x = 0</p>
+    </div>
+  </div>
+
+  <div class="section-divider"><span>Algebra Quick Reference</span></div>
+
+  <div class="cheat-grid">
+    <div class="cheat-card">
+      <h4>Complex Numbers</h4>
+      <p>z = a+bi = r·e^(iθ)</p>
+      <p>|z| = √(a²+b²)</p>
+      <p>z̄ = a−bi</p>
+      <p>z·z̄ = |z|²</p>
+      <p>Arg(zw) = Arg(z) + Arg(w)</p>
+      <p>|zw| = |z||w|</p>
+      <p>De Moivre: zⁿ = rⁿe^(inθ)</p>
+    </div>
+    <div class="cheat-card">
+      <h4>nth Roots</h4>
+      <p>n roots of re^(iθ):</p>
+      <p>wₖ = r^(1/n)·e^(i(θ+2πk)/n)</p>
+      <p>k = 0, 1, …, n−1</p>
+      <p>Equally spaced by 2π/n</p>
+      <p>All lie on circle of radius r^(1/n)</p>
+    </div>
+    <div class="cheat-card">
+      <h4>Vectors</h4>
+      <p>a·b = |a||b|cosθ = Σaᵢbᵢ</p>
+      <p>a⊥b ⟺ a·b = 0</p>
+      <p>|a×b| = |a||b|sinθ</p>
+      <p>a∥b ⟺ a×b = 0</p>
+      <p>proj_b(a) = (a·b/|b|²)b</p>
+    </div>
+    <div class="cheat-card">
+      <h4>Determinant Row Ops</h4>
+      <p>Swap rows → ×(−1)</p>
+      <p>Scale row by k → ×k</p>
+      <p>Add multiple of row → ×1 (no change)</p>
+      <p></p>
+      <p>det(AB) = det(A)det(B)</p>
+      <p>det(A⁻¹) = 1/det(A)</p>
+      <p>det = 0 ⟺ not invertible</p>
+    </div>
+    <div class="cheat-card">
+      <h4>2×2 Matrix Inverse</h4>
+      <p>A = [[a,b],[c,d]]</p>
+      <p>A⁻¹ = (1/det(A))[[d,−b],[−c,a]]</p>
+      <p>det(A) = ad−bc</p>
+      <p></p>
+      <h4 style="margin-top:0.75rem;">Transpose Rules</h4>
+      <p>(AB)ᵀ = BᵀAᵀ</p>
+      <p>(A⁻¹)ᵀ = (Aᵀ)⁻¹</p>
+    </div>
+    <div class="cheat-card">
+      <h4>Systems of Equations</h4>
+      <p>Unique solution: no free variables</p>
+      <p>Infinite solutions: free variables exist</p>
+      <p>No solution: contradictory row [0…0|c]</p>
+      <p></p>
+      <p>Real poly roots come in conjugate pairs</p>
+      <p>Factor thm: p(a)=0 ⟺ (z−a)|p(z)</p>
+    </div>
+  </div>
+
+  <div class="section-divider"><span>Hyperbolic Functions</span></div>
+  <div class="cheat-grid">
+    <div class="cheat-card">
+      <h4>Definitions</h4>
+      <p>sinh x = (eˣ−e⁻ˣ)/2</p>
+      <p>cosh x = (eˣ+e⁻ˣ)/2</p>
+      <p>tanh x = sinh x/cosh x</p>
+      <p>Identity: cosh²x − sinh²x = 1</p>
+    </div>
+    <div class="cheat-card">
+      <h4>Inverse Hyperbolics</h4>
+      <p>arcsinh x = ln(x + √(x²+1))</p>
+      <p>arccosh x = ln(x + √(x²−1))</p>
+      <p>arctanh x = ½ln((1+x)/(1−x))</p>
+    </div>
+  </div>
+
+</div><!-- end cheat tab -->
+
+<footer>MATH1131 · University of New South Wales · Term 1 2026 · Study hard, you've got this.</footer>
+
+<script>
+  function switchTab(tab) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.classList.remove('active-calc', 'active-alg');
+    });
+    document.getElementById('tab-' + tab).classList.add('active');
+    const btn = [...document.querySelectorAll('.tab-btn')].find(b => b.getAttribute('onclick').includes("'" + tab + "'"));
+    if (tab === 'calc') btn.classList.add('active-calc');
+    else if (tab === 'alg') btn.classList.add('active-alg');
+  }
+
+  function toggleTopic(el) {
+    el.classList.toggle('open');
+    // After opening, re-render MathJax in this section
+    if (el.classList.contains('open') && window.MathJax) {
+      MathJax.typesetPromise([el]);
+    }
+  }
+
+  function searchTopics(input, tab) {
+    const q = input.value.toLowerCase();
+    const tabEl = document.getElementById('tab-' + tab);
+    tabEl.querySelectorAll('.topic-group').forEach(group => {
+      const text = group.textContent.toLowerCase();
+      group.classList.toggle('hidden', q.length > 0 && !text.includes(q));
+    });
+  }
+</script>
+</body>
+</html>
